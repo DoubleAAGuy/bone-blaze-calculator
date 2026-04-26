@@ -204,6 +204,10 @@
       text-transform: uppercase;
     }
 
+    .value.money {
+      font-size: clamp(1.65rem, 4.8vw, 2.8rem);
+    }
+
     .formula {
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.95rem;
@@ -260,6 +264,10 @@
           <strong>Blaze rods needed</strong>
           <div class="value" id="blazeRods">0</div>
         </div>
+        <div class="stat">
+          <strong>Total money out</strong>
+          <div class="value money" id="totalMoneyOut">0</div>
+        </div>
       </article>
 
       <article class="card">
@@ -278,6 +286,7 @@
     const hoursInput = document.getElementById("hours");
     const boneBlocksOutput = document.getElementById("boneBlocks");
     const blazeRodsOutput = document.getElementById("blazeRods");
+    const totalMoneyOutOutput = document.getElementById("totalMoneyOut");
 
     function formatNumber(value) {
       return new Intl.NumberFormat("en-US").format(value);
@@ -288,9 +297,11 @@
       const adjustedHours = Number.isFinite(hours) ? hours - 32 / 60 : 0;
       const boneBlocks = Math.max(0, Math.ceil(adjustedHours * 288000));
       const blazeRods = Math.max(0, Math.ceil(adjustedHours * 216000));
+      const totalMoneyOut = boneBlocks * 750;
 
       boneBlocksOutput.textContent = formatNumber(boneBlocks);
       blazeRodsOutput.textContent = formatNumber(blazeRods);
+      totalMoneyOutOutput.textContent = formatNumber(totalMoneyOut);
     }
 
     hoursInput.addEventListener("input", calculate);
