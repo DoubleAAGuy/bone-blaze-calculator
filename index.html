@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bone + Blaze Calculator</title>
+  <style>
+    :root {
+      --bg: #f4ede0;
+      --panel: rgba(255, 251, 245, 0.88);
+      --text: #1f1a16;
+      --muted: #665a4a;
+      --accent: #c2410c;
+      --accent-2: #2f855a;
+      --line: rgba(31, 26, 22, 0.12);
+      --shadow: 0 24px 60px rgba(77, 56, 32, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(194, 65, 12, 0.2), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(47, 133, 90, 0.22), transparent 28%),
+        linear-gradient(135deg, #efe3cc, #f8f4ec 55%, #e8dcc7);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(920px, 100%);
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 28px 28px 8px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(194, 65, 12, 0.1);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .subcopy {
+      max-width: 50rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      padding: 20px 28px 28px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 20px;
+    }
+
+    label,
+    .label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(31, 26, 22, 0.16);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font: inherit;
+      font-size: 1.35rem;
+      color: var(--text);
+      background: #fffdfa;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(194, 65, 12, 0.18);
+      border-color: rgba(194, 65, 12, 0.5);
+    }
+
+    .hint,
+    .math {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 12px 0 0;
+    }
+
+    .result {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat {
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(255, 247, 237, 0.9), rgba(255, 255, 255, 0.9));
+      border: 1px solid rgba(194, 65, 12, 0.1);
+    }
+
+    .stat.green {
+      background: linear-gradient(135deg, rgba(240, 253, 244, 0.92), rgba(255, 255, 255, 0.9));
+      border-color: rgba(47, 133, 90, 0.12);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .value {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .formula {
+      font-family: "Courier New", monospace;
+      font-size: 0.95rem;
+      background: rgba(31, 26, 22, 0.04);
+      border-radius: 12px;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .grid {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">Bone + Blaze Formula</span>
+      <h1>Hours in.<br>Blocks and rods out.</h1>
+      <p class="subcopy">
+        Enter the total hours the farm should stay active. This calculator subtracts the final 32-minute wind-down,
+        then computes how many bone blocks are actually consumed and the matching blaze rods needed.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <label for="hours">Total runtime in hours</label>
+        <input id="hours" type="number" min="0" step="0.01" value="24" inputmode="decimal">
+        <p class="hint">
+          Consumption rate: <strong>6,912,000</strong> bone blocks per 24 hours.
+        </p>
+        <p class="hint">
+          One bone block uses <strong>9/12</strong> of a blaze rod.
+        </p>
+      </article>
+
+      <article class="card result">
+        <div class="stat">
+          <strong>Bone blocks needed</strong>
+          <div class="value" id="boneBlocks">0</div>
+        </div>
+        <div class="stat green">
+          <strong>Blaze rods needed</strong>
+          <div class="value" id="blazeRods">0</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="label">Formula used</span>
+        <div class="formula">boneBlocks = max(0, ceil((hours - 32/60) * 288000))</div>
+        <div class="formula" style="margin-top: 10px;">blazeRods = max(0, ceil((hours - 32/60) * 216000))</div>
+        <p class="math">
+          288,000 bone blocks per hour comes from 6,912,000 divided by 24. Blaze rods are 75% of bone blocks because
+          9/12 simplifies to 3/4.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const hoursInput = document.getElementById("hours");
+    const boneBlocksOutput = document.getElementById("boneBlocks");
+    const blazeRodsOutput = document.getElementById("blazeRods");
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("en-US").format(value);
+    }
+
+    function calculate() {
+      const hours = Number(hoursInput.value);
+      const adjustedHours = Number.isFinite(hours) ? hours - 32 / 60 : 0;
+      const boneBlocks = Math.max(0, Math.ceil(adjustedHours * 288000));
+      const blazeRods = Math.max(0, Math.ceil(adjustedHours * 216000));
+
+      boneBlocksOutput.textContent = formatNumber(boneBlocks);
+      blazeRodsOutput.textContent = formatNumber(blazeRods);
+    }
+
+    hoursInput.addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>
