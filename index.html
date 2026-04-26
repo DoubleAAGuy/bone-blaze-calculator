@@ -208,6 +208,11 @@
       font-size: clamp(1.65rem, 4.8vw, 2.8rem);
     }
 
+    .inputs {
+      display: grid;
+      gap: 14px;
+    }
+
     .formula {
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.95rem;
@@ -255,6 +260,20 @@
         </p>
       </article>
 
+      <article class="card inputs">
+        <div>
+          <label for="boneBlockCost">Bone block cost</label>
+          <input id="boneBlockCost" type="number" min="0" step="0.01" value="0" inputmode="decimal">
+        </div>
+        <div>
+          <label for="blazeRodCost">Blaze rod cost</label>
+          <input id="blazeRodCost" type="number" min="0" step="0.01" value="0" inputmode="decimal">
+        </div>
+        <p class="hint">
+          Profit uses both costs against the farm output: total money out minus total bone block cost minus total blaze rod cost.
+        </p>
+      </article>
+
       <article class="card result">
         <div class="stat">
           <strong>Bone blocks needed</strong>
@@ -267,6 +286,10 @@
         <div class="stat">
           <strong>Total money out</strong>
           <div class="value money" id="totalMoneyOut">0</div>
+        </div>
+        <div class="stat green">
+          <strong>Profit</strong>
+          <div class="value money" id="profit">0</div>
         </div>
       </article>
 
@@ -284,9 +307,12 @@
 
   <script>
     const hoursInput = document.getElementById("hours");
+    const boneBlockCostInput = document.getElementById("boneBlockCost");
+    const blazeRodCostInput = document.getElementById("blazeRodCost");
     const boneBlocksOutput = document.getElementById("boneBlocks");
     const blazeRodsOutput = document.getElementById("blazeRods");
     const totalMoneyOutOutput = document.getElementById("totalMoneyOut");
+    const profitOutput = document.getElementById("profit");
 
     function formatNumber(value) {
       return new Intl.NumberFormat("en-US").format(value);
@@ -294,17 +320,25 @@
 
     function calculate() {
       const hours = Number(hoursInput.value);
+      const boneBlockCost = Number(boneBlockCostInput.value);
+      const blazeRodCost = Number(blazeRodCostInput.value);
       const adjustedHours = Number.isFinite(hours) ? hours - 32 / 60 : 0;
       const boneBlocks = Math.max(0, Math.ceil(adjustedHours * 288000));
       const blazeRods = Math.max(0, Math.ceil(adjustedHours * 216000));
       const totalMoneyOut = boneBlocks * 750;
+      const totalBoneBlockCost = boneBlocks * (Number.isFinite(boneBlockCost) ? boneBlockCost : 0);
+      const totalBlazeRodCost = blazeRods * (Number.isFinite(blazeRodCost) ? blazeRodCost : 0);
+      const profit = totalMoneyOut - totalBoneBlockCost - totalBlazeRodCost;
 
       boneBlocksOutput.textContent = formatNumber(boneBlocks);
       blazeRodsOutput.textContent = formatNumber(blazeRods);
       totalMoneyOutOutput.textContent = formatNumber(totalMoneyOut);
+      profitOutput.textContent = formatNumber(profit);
     }
 
     hoursInput.addEventListener("input", calculate);
+    boneBlockCostInput.addEventListener("input", calculate);
+    blazeRodCostInput.addEventListener("input", calculate);
     calculate();
   </script>
 </body>
