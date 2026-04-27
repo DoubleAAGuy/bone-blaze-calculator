@@ -315,6 +315,10 @@
     const profitOutput = document.getElementById("profit");
 
     function formatNumber(value) {
+      return new Intl.NumberFormat("en-US").format(value);
+    }
+
+    function formatPlainNumber(value) {
       return String(value);
     }
 
@@ -330,8 +334,8 @@
       const totalBlazeRodCost = blazeRods * (Number.isFinite(blazeRodCost) ? blazeRodCost : 0);
       const profit = totalMoneyOut - totalBoneBlockCost - totalBlazeRodCost;
 
-      boneBlocksOutput.textContent = formatNumber(boneBlocks);
-      blazeRodsOutput.textContent = formatNumber(blazeRods);
+      boneBlocksOutput.textContent = formatPlainNumber(boneBlocks);
+      blazeRodsOutput.textContent = formatPlainNumber(blazeRods);
       totalMoneyOutOutput.textContent = formatNumber(totalMoneyOut);
       profitOutput.textContent = formatNumber(profit);
     }
